@@ -1,0 +1,6 @@
+environment: prod
+logging:
+  level: WARNING
+services:
+  ui_agent: "https://ui-agents-prod.example.com"
+  api_agent: "https://api-agents-prod.example.com"

@@ -1,0 +1,21 @@
+{
+  "name": "ai-test-platform-agents",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ts-node server.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "axios": "^1.0.0",
+    "body-parser": "^1.20.0",
+    "express": "^4.18.0",
+    "playwright": "^1.42.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0"
+  }
+}

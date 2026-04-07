@@ -1,0 +1,6 @@
+environment: base
+logging:
+  level: INFO
+services:
+  ui_agent: "http://localhost:3000"
+  api_agent: "http://localhost:3000"

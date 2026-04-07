@@ -1,0 +1,8 @@
+{
+  "type": "ui",
+  "route": "https://example.com",
+  "steps": [
+    { "action": "wait", "selector": "h1" },
+    { "action": "assertText", "selector": "h1", "value": "Example Domain" }
+  ]
+}

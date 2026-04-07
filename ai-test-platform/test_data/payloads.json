@@ -1,0 +1,6 @@
+{
+  "book_ticket": {
+    "user_id": 123,
+    "destination": "NYC"
+  }
+}

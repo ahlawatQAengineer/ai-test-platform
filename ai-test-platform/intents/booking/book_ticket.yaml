@@ -1,0 +1,14 @@
+intent_name: "Verify Example Page"
+
+steps:
+  - action: "navigate"
+    value: "https://www.easemytrip.com"
+
+  - action: "wait"
+    selector: "h1"
+
+  - action: "assertText"
+    selector: "h1"
+    value: "Example Domain"
+
+expected_outcomes: {}

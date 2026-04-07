@@ -1,0 +1,14 @@
+[project]
+name = "ai-test-platform"
+version = "0.1.0"
+description = "Polyglot AI test platform core orchestration and agents"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.dependencies]
+pyyaml = "^6.0"
+requests = "^2.0"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
