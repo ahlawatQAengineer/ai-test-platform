@@ -18,7 +18,7 @@ export class PlaywrightAgent {
     const logs: string[] = [];
 
     try {
-      browser = await chromium.launch({ headless: true });
+      browser = await chromium.launch({ headless: false });
 
       const context = await browser.newContext();
       const page = await context.newPage();
@@ -62,6 +62,31 @@ export class PlaywrightAgent {
       case "wait":
         logs.push(`Waiting for ${step.selector}`);
         await page.waitForSelector(step.selector!);
+        break;
+
+      case "fill":
+        logs.push(`Filling ${step.selector}`);
+        await page.fill(step.selector!, step.value || "");
+        break;
+
+      case "press":
+        logs.push(`Pressing ${step.value}`);
+        await page.keyboard.press(step.value!);
+        break;
+
+      case "waitForNavigation":
+        logs.push(`Waiting for navigation`);
+        await page.waitForNavigation();
+        break;
+
+      case "sleep":
+        logs.push(`Sleeping for ${step.value}ms`);
+        await page.waitForTimeout(Number(step.value) || 0);
+        break;
+
+      case "script":
+        logs.push(`Executing script`);
+        await page.evaluate(step.value!);
         break;
 
       case "assertText":

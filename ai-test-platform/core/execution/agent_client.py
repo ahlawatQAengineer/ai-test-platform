@@ -4,7 +4,7 @@ import requests
 class AgentClient:
 
     def execute_ui(self, route, steps):
-        url = "http://www.amazon.com"
+        url = "http://localhost:3000/execute"
 
         payload = {
             "type": "ui",

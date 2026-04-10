@@ -1,14 +1,36 @@
-intent_name: "Verify Example Page"
+intent_name: "Search Delhi to Bombay Flights"
 
 steps:
   - action: "navigate"
     value: "https://www.easemytrip.com"
 
   - action: "wait"
-    selector: "h1"
+    selector: "#FromSector_show"
 
-  - action: "assertText"
-    selector: "h1"
-    value: "Example Domain"
+  - action: "click"
+    selector: "#FromSector_show"
+
+  - action: "script"
+    value: "const from = document.getElementById('FromSector_show'); from.removeAttribute('readonly'); from.value = 'Kolkata'; from.dispatchEvent(new Event('input', { bubbles: true })); from.dispatchEvent(new Event('change', { bubbles: true }));"
+
+  - action: "click"
+    selector: "#Editbox13_show"
+
+  - action: "script"
+    value: "const to = document.getElementById('Editbox13_show'); to.removeAttribute('readonly'); to.value = 'Bagdogra'; to.dispatchEvent(new Event('input', { bubbles: true })); to.dispatchEvent(new Event('change', { bubbles: true }));"
+
+  - action: "script"
+    value: "document.getElementById('ddate').value='31/07/2026'; document.getElementById('ddate').dispatchEvent(new Event('change'));"
+
+  - action: "sleep"
+    value: "1000"
+
+  - action: "click"
+    selector: "input.srchBtnSe"
+
+  - action: "waitForNavigation"
+
+  - action: "sleep"
+    value: "3000"
 
 expected_outcomes: {}
