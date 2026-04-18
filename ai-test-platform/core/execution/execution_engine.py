@@ -1,18 +1,14 @@
-import requests
+"""Execution engine for running intent steps."""
 
 
-class AgentClient:
-
-    def execute_ui(self, route, steps):
-        url = "http://localhost:3000/execute"
-
-        payload = {
-            "type": "ui",
-            "route": route,
-            "steps": steps
-        }
-
-        response = requests.post(url, json=payload)
-
-        # 🔥 IMPORTANT: return FULL response
-        return response.json()
+class ExecutionEngine:
+    def execute_steps(self, steps: list) -> list:
+        """Simulate step execution and return results."""
+        results = []
+        for step in steps:
+            agent = step.get("agent")
+            action = step.get("action")
+            data = step.get("data")
+            # TODO: wire actual agent call routing
+            results.append({"agent": agent, "action": action, "data": data, "status": "skipped-mock"})
+        return results
